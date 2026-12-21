@@ -129,7 +129,17 @@ $$
 
 El factor $\dfrac{N-n}{N-1}$ se llama **corrección por población finita**.
 
+> [!info] Captura de la diapositiva oficial (Distribuciones especiales, p. 18)
+> ![Hipergeométrica](../IMAGENES/diapositivas/DE-p18-hipergeometrica-pmf.png)
+
 ![pmf hipergeometrica](../IMAGENES/pmf-hipergeometrica.png)
+
+> [!example] Ejemplo desarrollado: la urna de las slides *(Distribuciones especiales, pp. 12–16)*
+> Urna con **8 bolas blancas y 12 verdes** ($N = 20$, $K = 8$, $p = 8/20 = 2/5$). Se extraen $n = 6$ bolas y $X$ = nº de blancas.
+> - **Con reemplazo** (o "la urna es muy grande"): cada extracción es independiente con $p = 2/5$ → $X \sim Bi(6,\, 0{,}4)$. Por ejemplo $P(X = 2) = \binom{6}{2}(0{,}4)^{2}(0{,}6)^{4} \approx 0{,}311$.
+> - **Sin reemplazo**: la probabilidad cambia en cada extracción → $X \sim h(20, 8, 6)$, con $P(X=2) = \dfrac{\binom{8}{2}\binom{12}{4}}{\binom{20}{6}}$.
+>
+> **Moraleja de examen:** la palabra *"con/sin reemplazo"* decide la distribución.
 
 ---
 
@@ -200,6 +210,15 @@ $$f(x_1, x_2, \dots, x_k;\, p_1, p_2, \dots, p_k,\, n) = \frac{n!}{x_1!\, x_2!\,
 
 - **Binomial negativa** (Walpole §5.4): número de ensayos hasta la $r$-ésima aparición de un éxito — generaliza la **Geométrica** ($r = 1$).
 - **Aproximación Binomial → Hipergeométrica** (Walpole §5.3): cuando $N$ es grande y se muestrea una fracción pequeña, la hipergeométrica $H(N,K,n)$ se aproxima bien por $Bi(n,\, K/N)$ (el muestreo "se comporta" como con reemplazo).
+
+## 🎯 Práctica dirigida
+
+| Distribución | Ejercicios del banco | Práctica extra (TP) |
+|---|---|---|
+| Binomial (condiciones + cálculos) | [[EX-DIC24-01]], [[EX-FA-01]], [[EX-NOV22-01]], [[EX-JUL24-01]], [[EX-FEB23-01]], [[EX-JUL25-01]] | TP1 (resuelto) ej. 1–6 |
+| Poisson (+ truco del intervalo) | [[EX-FB-01]], [[EX-NOV23-01]], [[EX-DIC24-01]], [[EX-NOV22-01]], [[EX-FEB25-04]] | TP1 (resuelto) ej. de Poisson |
+| Hipergeométrica | [[EX-JUN25-01]], [[EX-JUL24-01]], [[EX-NOV22-01]] | TP1 (resuelto) ej. de urnas |
+| Aproximaciones entre distribuciones | [[EX-DIC24-01]], [[EX-JUL24-01]] | TP1 (resuelto) |
 
 ---
 

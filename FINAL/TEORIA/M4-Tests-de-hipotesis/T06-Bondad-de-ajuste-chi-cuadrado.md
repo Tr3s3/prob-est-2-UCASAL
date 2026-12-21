@@ -38,7 +38,7 @@ $m$ = número de **parámetros estimados** con los mismos datos (ej: si se estim
    - $H_1$: los datos **no** siguen esa distribución (al menos una celda difiere).
 2. **Fijar** el nivel de significancia $\alpha$ (0,05 típico).
 3. **Calcular las frecuencias esperadas:** $e_i = n \cdot p_i$ donde $p_i$ = probabilidad teórica de la celda $i$ (para dado justo: $p_i = 1/6$; para uniforme de $k$ categorías: $p_i = 1/k$; para Poisson: $p_i = P(X = i)$ con $\lambda$ dado o estimado).
-4. **Verificar el supuesto:** toda celda con $e_i \ge 5$ (si alguna $e_i < 5$, **agrupar** categorivas contiguas).
+4. **Verificar el supuesto:** toda celda con $e_i \ge 5$ (si alguna $e_i < 5$, **agrupar categorías** contiguas).
 5. **Calcular** $\chi^{2} = \sum \frac{(o_i - e_i)^{2}}{e_i}$.
 6. **Valor crítico o p-valor:** comparar con $\chi^{2}_{\alpha, \nu}$ de la tabla, o calcular $P(\chi^{2}_{(\nu)} > \chi^{2}_{obs})$.
 7. **Decidir:** $\chi^{2}_{obs} > \chi^{2}_{\alpha,\nu}$ (o p-valor $\le \alpha$) → **rechazar $H_0$**.
@@ -87,6 +87,14 @@ $$
 $$
 
 $\chi^{2}_{0,01;\,5} = 15,086$ → $4,47 < 15,086$ → **no rechazar $H_0$** (p-valor ≈ 0,48): el dado es compatible con ser justo.
+
+## 🎯 Práctica dirigida
+
+| Caso | Ejercicios del banco | Práctica extra (TP) |
+|---|---|---|
+| Dado/moneda justa (uniforme) | [[EX-JUL24-05]], [[EX-NOV23-05]] | TP5 (resuelto) |
+| Ajuste a distribución (Poisson, etc.) | [[EX-FEB25-04]], [[EX-DIC24-05]], [[EX-NOV22-05]] | TP2 (resuelto) |
+| Salidas de software + series | [[EX-JUN25-05]], [[EX-FEB23-05]], [[EX-JUL25-05]] | — |
 
 ---
 

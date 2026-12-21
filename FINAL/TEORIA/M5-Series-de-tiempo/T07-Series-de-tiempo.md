@@ -79,6 +79,15 @@ $$
 
 > *"Una serie de tiempo es una sucesión de datos ordenados en el tiempo... Ejemplos: (1)... (2)... (3)... El primer paso es graficar la serie, lo que permite detectar sus componentes esenciales: tendencia, estacionalidad, ciclicidad y componente irregular. Los modelos clásicos son el aditivo $Y_t = T_t + E_t + C_t + R_t$ y el multiplicativo $Y_t = T_t \cdot E_t \cdot C_t \cdot R_t$. Para estimar la tendencia se usan medias móviles y mínimos cuadrados."*
 
+## 🎯 Práctica dirigida
+
+| Concepto | Ejercicios del banco | Práctica extra (TP) |
+|---|---|---|
+| Definición, ejemplos, componentes | [[EX-FA-06]], [[EX-FB-06]] | — |
+| Modelos aditivo/multiplicativo | [[EX-FB-06]] | — |
+| Tendencia (métodos) | [[EX-FA-06]] | — |
+| Bondad de ajuste en series | [[EX-FEB23-05]], [[EX-JUN25-05]] | — |
+
 ---
 
 ## 🔗 Navegación

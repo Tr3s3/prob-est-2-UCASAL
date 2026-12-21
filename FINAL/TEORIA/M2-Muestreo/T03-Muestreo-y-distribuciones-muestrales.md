@@ -21,6 +21,12 @@ frecuencia_examen: "Media/varianza muestral 7/10 · χ² y t aparecen siempre co
 - **Estadístico**: función de la muestra, **sin parámetros desconocidos**: $\bar X$, $S^{2}$, $\hat p$.
 - **Distribución muestral**: distribución de probabilidad de un estadístico.
 
+> [!warning] Concepto que puntúa *(V/F y desarrollo)*: parámetro ≠ estadístico
+> **Los parámetros poblacionales son FIJOS** (valores desconocidos, no aleatorios: $\mu$, $\sigma^2$, $p$). **Los estadísticos/estimadores son variables aleatorias** ($\bar X$, $S^2$, $\hat P$) porque cambian de muestra en muestra. *"La media muestral es una variable aleatoria; la media poblacional no lo es"* → VERDADERO.
+
+> [!info] Captura de la diapositiva oficial (*Intervalos de confianza 1*, p. 18)
+> ![Parámetros fijos](../IMAGENES/diapositivas/IC1-p18-parametros-fijos.png)
+
 ---
 
 ## 2. Distribución de la media muestral $\bar X$
@@ -67,6 +73,12 @@ $$
 S^{2} = \frac{1}{n-1}\sum_{i=1}^{n}(X_i - \bar X)^{2} \qquad E[S^{2}] = \sigma^{2} \ \text{(insesgada)}
 $$
 
+**¿Por qué $n-1$ y no $n$?** *(Walpole Teorema 8.1 + Ejemplo 9.1)* — porque al usar $\bar X$ en lugar de $\mu$ "perdemos" un grado de libertad; con $n-1$ el estimador queda **insesgado**. La identidad clave de la demostración es:
+
+$$\sum_{i=1}^{n}(X_i - \bar X)^{2} = \sum_{i=1}^{n}(X_i - \mu)^{2} - n(\bar X - \mu)^{2}$$
+
+*(Demostración de $E[S^2]=\sigma^2$ en [[T04-Estimacion-puntual-y-por-intervalos|T04]] §1 — pregunta teórica clásica.)*
+
 Si la población es **Normal** con varianza $\sigma^{2}$:
 
 $$
@@ -81,6 +93,9 @@ con $\nu = n - 1$ **grados de libertad**.
 - **Forma**: siempre $\ge 0$, **asimétrica a la derecha**; a medida que crece $\nu$ se vuelve más simétrica.
 - **Momentos**: $E[\chi^{2}] = \nu$, $Var(\chi^{2}) = 2\nu$.
 - **Uso de la tabla**: $\chi^{2}_{\alpha, \nu}$ = valor que deja área $\alpha$ a la **derecha**.
+
+> [!info] Captura de la diapositiva oficial (Distribuciones del muestreo, p. 22): definición de la $\chi^{2}$
+> ![Chi-cuadrado](../IMAGENES/diapositivas/Dm-p22-chi2-def.png)
 
 ---
 
@@ -121,6 +136,9 @@ $$
 > [!info] Captura de la diapositiva oficial (Distribuciones del muestreo, p. 29)
 > ![t de Student](../IMAGENES/diapositivas/distmuestreo-p29-t-student.png)
 
+> [!info] Comparación gráfica $t$ vs Normal *(Distribuciones del muestreo, p. 31)*
+> ![Normal vs t](../IMAGENES/diapositivas/Dm-p31-normal-vs-t.png)
+
 ---
 
 ## 6. Distribución $F$ *(aparece en TPs; útil para varianzas)*
@@ -132,6 +150,9 @@ F = \frac{S_1^{2}/\sigma_1^{2}}{S_2^{2}/\sigma_2^{2}} \;\sim\; F_{(\nu_1,\, \nu_
 $$
 
 **Propiedad de la tabla:** $f_{1-\alpha}(\nu_1, \nu_2) = \dfrac{1}{f_{\alpha}(\nu_2, \nu_1)}$.
+
+> [!info] Captura de la diapositiva oficial (Distribuciones del muestreo, p. 35): definición de la $F$ de Fisher
+> ![F de Fisher](../IMAGENES/diapositivas/Dm-p35-F-def.png)
 
 ---
 
@@ -178,6 +199,16 @@ Para varianzas muestrales de poblaciones normales: $\frac{s_x^{2}/\sigma_x^{2}}{
 ### Función gamma (por si preguntan la densidad de la $\chi^{2}$)
 
 $$\Gamma(\alpha) = \int_{0}^{\infty} y^{\alpha-1}e^{-y}\,dy \qquad f_{\chi^{2}}(y) = \frac{1}{2^{n/2}\Gamma(n/2)}\,y^{\frac{n}{2}-1}e^{-y/2}, \quad y \ge 0$$
+
+## 🎯 Práctica dirigida
+
+| Concepto | Ejercicios del banco | Práctica extra (TP) |
+|---|---|---|
+| Conceptos de muestreo | [[EX-JUL25-02]] | TP2 (resuelto) |
+| Distribución de $ar X$ y total | [[EX-FEB25-01]], [[EX-NOV22-02]], [[EX-FB-02]] | TP2 (resuelto) |
+| $S^{2}$ y $\chi^{2}$ | [[EX-FEB23-02]], [[EX-JUN25-02]], [[EX-NOV23-04]] | TP2 (resuelto) |
+| TCL | [[EX-FA-03]], [[EX-FB-02]] | TP2 (resuelto) |
+| $t$, $F$, $\hat p$ | [[EX-JUL25-03]], [[EX-NOV23-03]] | TP3 muestreo (verano) |
 
 ---
 

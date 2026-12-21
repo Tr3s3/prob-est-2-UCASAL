@@ -34,6 +34,13 @@ donde $\mu = E[X]$ (centro) y $\sigma^{2} = Var(X)$ (dispersión).
 
 ![Curva normal y tipificación](../IMAGENES/curva-normal-tipificacion.png)
 
+> [!info] Captura de la diapositiva oficial (Distribuciones especiales, p. 48): tabla de áreas $P(|Z| \le k)$
+> ![Regla 68-95-99](../IMAGENES/diapositivas/DE-p48-regla-68-95-99.png)
+
+> [!example] Ejemplo resuelto *(slides, p. 47)*: $X \sim N(5, 4)$ (¡$\mu = 5$, $\sigma^2 = 4$, $\sigma = 2$!), calcular $P(1 < X < 8)$:
+> $$P(1 < X < 8) = P\!\left(\frac{1-5}{2} < Z < \frac{8-5}{2}\right) = P(-2 < Z < 1{,}5) = 0{,}4772 + 0{,}4332 = 0{,}9104$$
+> *(regla: descomponer el área en la tabla típica de $Z$ desde 0 hasta el valor)*.
+
 ---
 
 ## 2. Tipificación (estandarización) *(pregunta clásica del final)*
@@ -85,6 +92,9 @@ Especiales que suelen pedir (NOV23): para $X\sim N(\mu,\sigma^2)$,
 $$
 E\!\left[\left(\frac{X-\mu}{\sigma}\right)^{2}\right] = E[Z^{2}] = 1 \qquad \text{(pues } E[Z]=0,\; Var(Z)=1\text{)}
 $$
+
+> [!info] Captura de la diapositiva oficial (Distribuciones especiales, p. 38): $Y = aX + b$ y sumas de Normales
+> ![Combinaciones lineales](../IMAGENES/diapositivas/DE-p38-combinaciones-lineales.png)
 
 ---
 
@@ -143,6 +153,15 @@ $$E[X] = \beta = \frac{1}{\lambda}, \qquad Var(X) = \beta^{2} = \frac{1}{\lambda
 $$P(X > x) = e^{-\lambda x}, \qquad F(x) = 1 - e^{-\lambda x}$$
 
 *Esto se usa en enunciados tipo "tiempo entre llegadas", "vida útil de un componente", "tiempo de espera en una cola".*
+
+## 🎯 Práctica dirigida
+
+| Concepto | Ejercicios del banco | Práctica extra (TP) |
+|---|---|---|
+| Probabilidades y tipificación | [[EX-FA-02]], [[EX-JUL25-01]], [[EX-FA-03]] | TP1 (resuelto) ej. de Normal |
+| Percentiles / hallar $a$ | [[EX-DIC24-02]], [[EX-FB-01]] | TP1 (resuelto) |
+| Combinaciones lineales de Normales | [[EX-JUL24-02]], [[EX-NOV22-02]] | TP3 muestreo (verano) |
+| Uniforme | (aparece en TPs) | TP1 (resuelto) |
 
 ---
 

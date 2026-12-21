@@ -1,6 +1,6 @@
 # 📚 Índice de teoría · Probabilidad y Estadística II (UCASAL)
 
-Organización en **módulos** siguiendo el material oficial de la cátedra. Recorrido sugerido: **M1 → M2 → M3 → M4**, con **M5** (series de tiempo) y las notas transversales al final.
+Organización en **módulos** siguiendo el material oficial de la cátedra. Recorrido sugerido: **M1 → M2 → M3 → M4**, con **M5** (series de tiempo) y las notas transversales al final. Cada nota cierra con una tabla de **🎯 Práctica dirigida** que vincula cada concepto con los ejercicios del banco (`EJERCICIOS/ITEMS`) y los TPs resueltos (`TEORIA/FUENTES-TP/`).
 
 ---
 
@@ -8,7 +8,7 @@ Organización en **módulos** siguiendo el material oficial de la cátedra. Reco
 
 | Nota | Contenido | Fuente oficial |
 |---|---|---|
-| [[T10-Variables-aleatorias-conceptos\|T10 · Conceptos de v.a.]] | Definición y recorrido; función de probabilidades y de densidad con sus propiedades; **función de distribución acumulada $F(x)$**; $P(X=a)=0$; uniformidad | `MCA-Variables-aleatorias-discretas/continuas.pdf` + apuntes UBA |
+| [[T10-Variables-aleatorias-conceptos\|T10 · Conceptos de v.a.]] | Definición y recorrido; pmf y densidad con propiedades; **FDA $F(x)$**; **esperanza, varianza y momentos** (con ejemplo resuelto); uniformidad | `MCA-Variables-aleatorias-discretas/continuas.pdf` + apuntes UBA |
 | [[T01-Distribuciones-discretas\|T01 · Distribuciones discretas]] | Binomial, Poisson, Hipergeométrica: condiciones, pmf, momentos, aproximaciones, notación de la cátedra; **multinomial** (Walpole cap. 5) | `Diapositivas-Distribuciones-especiales-2020.pdf` + Walpole cap. 5 |
 | [[T02-Distribucion-Normal-y-Uniforme\|T02 · Normal y Uniforme]] | Propiedades, tipificación, probabilidades, percentiles, uniforme; **exponencial y gamma** (Walpole cap. 6) | Ídem + TPs + Walpole cap. 6 |
 
@@ -22,14 +22,14 @@ Organización en **módulos** siguiendo el material oficial de la cátedra. Reco
 
 | Nota | Contenido | Fuente oficial |
 |---|---|---|
-| [[T04-Estimacion-puntual-y-por-intervalos\|T04 · Estimación e IC]] | Estimadores e insesgadez; **Casos I–VI** de IC (media, proporción, varianza) con deducciones; diferencia de medias (pool, Welch, apareadas); tamaño de muestra; **intervalos de predicción y límites de tolerancia** (Walpole cap. 9) | `MCA-Estimacion-por-intervalos.pdf` + `Diapositivas-Intervalos-de-confianza-1/2.pdf` + Walpole cap. 9 |
+| [[T04-Estimacion-puntual-y-por-intervalos\|T04 · Estimación e IC]] | **Estimadores: insesgadez, eficiencia, momentos y MVE** (con demostración de $S^2$); **Casos I–VI** de IC con deducciones; diferencia de medias (pool, Welch, apareadas); **tamaño de muestra**; **predicción y tolerancia** | `MCA-Estimacion-por-intervalos.pdf` + `Diapositivas-Intervalos-de-confianza-1/2.pdf` + Walpole cap. 9 |
 | [[T09-Tablas-y-valores-criticos\|T09 · Tablas y valores críticos]] | $z$, $t$, $\chi^2$, $F$ + mini-chuleta | TPs y finales |
 
 ## 🗂️ M4 · Tests de hipótesis
 
 | Nota | Contenido | Fuente oficial |
 |---|---|---|
-| [[T05-Tests-de-hipotesis\|T05 · Tests]] | H0/H1, errores, α/β/potencia, p-valor; **8 pasos oficiales**; tabla de decisiones; tests de media, proporción, diferencia y **varianza**; salidas de software; **valor P a fondo** (Walpole cap. 10) | `Diapositivas-Test-de-hipotesis-1/2/inferencia.pdf` + Walpole cap. 10 |
+| [[T05-Tests-de-hipotesis\|T05 · Tests]] | H0/H1 (Def. Walpole), errores, α/β/potencia, p-valor; **8 pasos oficiales**; tests de media, proporción, diferencia y **varianza**; **2 ejemplos desarrollados de α/β** (vacuna Walpole + región fija); valor P a fondo; salidas de software | `Diapositivas-Test-de-hipotesis-1/2/inferencia.pdf` + Walpole cap. 10 |
 | [[T06-Bondad-de-ajuste-chi-cuadrado\|T06 · Bondad de ajuste χ²]] | Procedimiento completo + casos de los finales (8/10 finales) | TPs + finales |
 
 ## 🗂️ M5 · Series de tiempo
@@ -47,7 +47,7 @@ Organización en **módulos** siguiendo el material oficial de la cátedra. Reco
 ## 🖼️ IMAGENES
 
 - **`IMAGENES/`** — figuras generadas: `curva-normal-tipificacion.png`, `regiones-test-hipotesis.png`, `intervalo-confianza-media.png`, `pmf-binomial/poisson/hipergeometrica.png`, `dist-media-muestral.png`, `componentes-serie-temporal.png`.
-- **`IMAGENES/diapositivas/`** — **capturas de las diapositivas oficiales** ya incrustadas en las notas T01–T05 y T10: pmf y densidad (MCA), binomial y Poisson, distribuciones muestrales/TLC/$t$, resumen Casos I–VI, resumen IC y diferencia de medias, región crítica y 8 pasos, tabla de decisiones, test de varianza.
+- **`IMAGENES/diapositivas/`** — **29 capturas de las diapositivas oficiales** ya incrustadas en las notas: pmf, densidad y tabla de probabilidades (MCA); binomial, Poisson, hipergeométrica, combinaciones lineales y regla 68-95-99; parámetros/estimadores, verosimilitud, $S^2$ insesgado y parámetros fijos; distribuciones muestrales, TLC, $\chi^2$, $t$ vs Normal, $F$; Casos I–VI, resumen IC y diferencia de medias; región crítica, 8 pasos, tabla de decisiones, fórmulas de tests y P-value, test de proporciones, $\beta$ con curvas, test de varianza.
 
 > [!tip] Para agregar tus diapositivas
 > Copiá las capturas a `TEORIA/IMAGENES/diapositivas/` (ej: `clase03-tcl.png`) e insertalas con ``![[clase03-tcl.png]]`` o ``![alias](../IMAGENES/diapositivas/clase03-tcl.png)`` (desde las notas de los módulos).

@@ -53,6 +53,11 @@ $$p(x) = P(X = x)$$
 > [!info] Captura de la diapositiva oficial (MCA · v.a. discretas, p. 5)
 > ![Función de probabilidad puntual](../IMAGENES/diapositivas/MCA-discretas-p5-pmf.png)
 
+**Ejemplo completo con tabla** *(MCA p. 7)* — la pmf de una v.a. se escribe como tabla de valores y probabilidades (y 0 para el resto):
+
+> [!example] Tabla de probabilidades de una v.a. discreta
+> ![Tabla pmf desarrollada](../IMAGENES/diapositivas/MCA-discretas-p7-tabla-pmf.png)
+
 ---
 
 ## 3. Variable continua: función de densidad
@@ -105,7 +110,37 @@ $$p(x_i) = F(x_i) - F(x_i^{-})$$
 
 ---
 
-## 5. Uniformidad
+## 5. Esperanza, varianza y momentos *(base para todo lo que sigue)*
+
+La **esperanza** $E(X)$ (o *valor esperado / media*) es el "centro de gravedad" de la distribución: el promedio que daría $X$ si repitiéramos el experimento infinitas veces.
+
+**Discreta:** $\displaystyle E(X) = \sum_{x \in R_X} x\, p(x)$ · **Continua:** $\displaystyle E(X) = \int_{-\infty}^{\infty} x\, f(x)\,dx$
+
+**Esperanza de una función** $g(X)$: $E[g(X)] = \sum g(x)\,p(x)$ o $\int g(x)f(x)\,dx$. En particular $E(X^{2}) = \sum x^{2}p(x)$.
+
+> [!example] Ejemplo desarrollado *(apuntes Exactas-UBA)*
+> 20.000 clientes de TV satelital contratan de 1 a 5 paquetes: 37,5% toma 1, 27,5% toma 2, 17,5% toma 3, 10% toma 4 y 7,5% toma 5. El número promedio de paquetes es
+> $$E(X) = 1(0{,}375) + 2(0{,}275) + 3(0{,}175) + 4(0{,}10) + 5(0{,}075) = 2{,}25$$
+
+**Varianza y desvío estándar:**
+
+$$Var(X) = E\big[(X-\mu)^{2}\big] = E(X^{2}) - [E(X)]^{2}, \qquad \sigma = \sqrt{Var(X)}$$
+
+**Propiedades (caen en los finales):**
+
+1. $E(aX + b) = a\,E(X) + b$ · $Var(aX + b) = a^{2}\,Var(X)$
+2. Si $X, Y$ **independientes**: $E(X + Y) = E(X) + E(Y)$ y $Var(X + Y) = Var(X) + Var(Y)$
+3. **Combinaciones lineales** *(DIC24-02, JUL24-02)* con $X_i$ independientes:
+
+$$E\!\left[\sum a_i X_i\right] = \sum a_i \mu_i, \qquad Var\!\left[\sum a_i X_i\right] = \sum a_i^{2}\sigma_i^{2}$$
+
+4. Si $X \sim N(\mu, \sigma^{2})$, toda combinación lineal $Y = aX + b$ sigue siendo **Normal**: $Y \sim N(a\mu + b,\; a^{2}\sigma^{2})$ *(ver [[T02-Distribucion-Normal-y-Uniforme|T02]] §3)*.
+
+**Momentos:** el momento $k$-ésimo es $E(X^{k})$; el momento **central** $r$-ésimo es $\mu_r = E[(X - \mu)^{r}]$. Así $\mu_1 = 0$, $\mu_2 = Var(X)$ *(útil si piden "calcular momentos" como en T03)*.
+
+---
+
+## 6. Uniformidad
 
 - **Discreta uniforme:** todos los puntos del recorrido tienen la **misma** probabilidad (dado justo: $p(x) = 1/6$).
 - **Continua uniforme:** la **densidad es constante** sobre un intervalo $(a, b)$: todo entorno de igual amplitud tiene igual probabilidad.
@@ -118,7 +153,7 @@ $$U(a,b): \quad f(x) = \frac{1}{b-a}, \qquad \mu = \frac{a+b}{2}, \qquad \sigma^
 
 ---
 
-## 6. Ejemplos clásicos del material (resumen)
+## 7. Ejemplos clásicos del material (resumen)
 
 | Experimento | v.a. $X$ | Tipo | Recorrido |
 |---|---|---|---|
@@ -127,6 +162,14 @@ $$U(a,b): \quad f(x) = \frac{1}{b-a}, \qquad \mu = \frac{a+b}{2}, \qquad \sigma^
 | Dados hasta que los 3 sean iguales: nº de lanzamientos | $Z$ | Discreta (infinita) | $\{1,2,3,\dots\}$ — tipo **Geométrica** |
 | Dardo al blanco: distancia al centro | $T$ | Continua | $[0, r]$ |
 | Tiempo de vida de un artefacto | $Y$ | Continua | $(0, \infty)$ |
+
+## 🎯 Práctica dirigida
+
+| Concepto | Ejercicios del banco | Práctica extra (TP) |
+|---|---|---|
+| pmf, densidad, propiedades | [[EX-FA-01]], [[EX-NOV23-01]] | TP1 (resuelto) ej. de pmf |
+| Esperanza, varianza, momentos | [[EX-NOV23-03]], [[EX-DIC24-02]], [[EX-JUL24-02]] | TP1 (resuelto) ej. de momentos |
+| Función de distribución $F(x)$ | (base para todos los cálculos) | TP1 (resuelto) |
 
 ---
 

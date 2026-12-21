@@ -24,9 +24,41 @@ Sea $\theta$ un parámetro poblacional, un **estimador** es un estadístico $\ha
 | $p$ | $\hat p = X/n$ | $\hat p$ |
 | $\sigma^{2}$ | $S^{2}$ | $s^{2}$ |
 
-**Propiedades de los estimadores:** (1) **insesgadez** $E[\hat\theta] = \theta$ (sesgo $b = E[\hat\theta] - \theta$); (2) **consistencia** ($\hat\theta \to \theta$ al crecer $n$); (3) **eficiencia** (varianza mínima). *Dato de la cátedra: $\bar X$ es insesgada; la varianza muestral dividida por $n$ es **sesgada**, por eso $S^{2}$ divide por $n-1$.*
+> [!info] Captura de la diapositiva oficial (*Intervalos de confianza 1*, p. 8)
+> ![Parámetros y estimadores](../IMAGENES/diapositivas/IC1-p8-parametros-estimadores.png)
 
-**Métodos de construcción:** máxima verosimilitud, momentos, mínimos cuadrados.
+### Propiedades de los estimadores *(Walpole §9.3 — Definiciones 9.1 y 9.2)*
+
+1. **Insesgadez** *(Def. 9.1)*: $\hat\Theta$ es **insesgado** de $\theta$ si $E[\hat\Theta] = \theta$. El **sesgo** es $b = E[\hat\theta] - \theta$ *(siempre 0 en los insesgados)*.
+2. **Consistencia**: $\hat\Theta \to \theta$ al crecer $n$.
+3. **Eficiencia** *(Def. 9.2)*: entre **todos los estimadores insesgados** de $\theta$, el **más eficiente** es el de **menor varianza**. Si $Var(\hat\Theta_1) < Var(\hat\Theta_2)$, $\hat\Theta_1$ es más eficiente.
+
+> [!tip] Ejemplo de eficiencia *(Walpole)*
+> Para una población **Normal**, tanto $\bar X$ como la mediana $\tilde X$ son insesgadas de $\mu$, pero $Var(\bar X) < Var(\tilde X)$ → **$\bar X$ es más eficiente**. (Ojo: para una muestra dada puede que $\tilde x$ quede más cerca de $\mu$ — la eficiencia es una propiedad *promedio*.)
+
+### Demostración clásica: $S^{2}$ es insesgado *(Walpole Ejemplo 9.1 — la piden)*
+
+Con la identidad $\sum(X_i - \bar X)^{2} = \sum(X_i - \mu)^{2} - n(\bar X - \mu)^{2}$:
+
+$$E[S^{2}] = \frac{1}{n-1}\,E\!\left[\sum(X_i - \bar X)^{2}\right] = \frac{1}{n-1}\left(n\sigma^{2} - n\frac{\sigma^{2}}{n}\right) = \frac{(n-1)\sigma^{2}}{n-1} = \sigma^{2} \;\; ✓$$
+
+*En cambio $\frac{1}{n}\sum(X_i - \bar X)^{2}$ tiene esperanza $\frac{n-1}{n}\sigma^{2} \ne \sigma^{2}$ (**sesgado**, sesgo $=-\sigma^2/n$, despreciable con $n$ grande).*
+
+> [!info] Captura de la diapositiva oficial (*Intervalos de confianza 1*, p. 12): $S^2$ (insesgado) vs $s^2$ con $n$ (sesgado)
+> ![S2 insesgado](../IMAGENES/diapositivas/IC1-p12-S2-inesgado.png)
+
+### Métodos de construcción de estimadores
+
+- **Método de los momentos**: igualar momentos muestrales ($\overline{X^k}$) a los poblacionales $E(X^k;\theta)$ y despejar $\theta$. *(Ej.: $E(X)=\mu \Rightarrow \hat\mu = \bar x$.)*
+- **Máxima verosimilitud (MVE)**: elegir el $\theta$ que **maximiza la verosimilitud** $L(\theta) = \prod_{i=1}^{n} f(x_i;\,\theta)$ (o su logaritmo). Es el método "estrella" de los finales teóricos.
+- **Mínimos cuadrados**: minimizar $\sum(y_i - \hat y_i)^{2}$ (aparece en series de tiempo, [[T07-Series-de-tiempo|T07]]).
+
+> [!example] MVE en dos líneas *(casos que usan los finales)*
+> - **Normal** $N(\mu,\sigma^{2})$: $\displaystyle\ell = -\frac{n}{2}\ln(2\pi\sigma^{2}) - \frac{\sum(x_i-\mu)^{2}}{2\sigma^{2}}$; derivando $\Rightarrow \hat\mu = \bar x$ y $\hat\sigma^{2} = \frac{1}{n}\sum(x_i-\bar x)^{2}$ *(¡divide por $n$! El MVE de la varianza es ligeramente sesgado — a veces lo preguntan)*.
+> - **Binomial** $Bi(n,p)$ (o Bernoulli): $L(p) = p^{\sum x_i}(1-p)^{n-\sum x_i} \Rightarrow \hat p = \bar x = x/n$.
+
+> [!info] Captura de la diapositiva oficial (*Intervalos de confianza 1*, p. 9): los tres métodos
+> ![Método de máxima verosimilitud](../IMAGENES/diapositivas/IC1-p9-metodo-verosimilitud.png)
 
 ## 2. Estimación por intervalos: idea general
 
@@ -159,6 +191,39 @@ y con $\sigma$ desconocida: $\bar x \pm t_{\alpha/2,\, n-1}\; s\sqrt{1 + \tfrac{
 $$\bar x \pm k\, s$$
 
 con factores $k$ **tabulados** según la proporción a cubrir, la confianza deseada y $n$.
+
+---
+
+## 8. ¿Qué tamaño de muestra necesito? *(Walpole Teoremas 9.1 y 9.2)*
+
+El **error** al estimar $\mu$ con $\bar x$ no excede, con confianza $100(1-\alpha)\%$, de:
+
+$$e = z_{\alpha/2}\,\frac{\sigma}{\sqrt n}$$
+
+Despejando $n$ para que el error quede **acotado por $e$**:
+
+$$\boxed{\;n = \left(\frac{z_{\alpha/2}\;\sigma}{e}\right)^{2}\;} \qquad \text{(redondear SIEMPRE hacia arriba)}$$
+
+**Para una proporción** $p$ (fórmula análoga): $\displaystyle n = \left(\frac{z_{\alpha/2}}{e}\right)^{2}\hat p\,\hat q$; si no se conoce $p$, usar $\hat p = 0{,}5$ (da el $n$ máximo).
+
+> [!example] Ejemplo desarrollado *(Walpole Ejemplo 9.2)*
+> $\sigma = 0{,}3$ y queremos que el error no supere $e = 0{,}1$:
+> - 95% de confianza: $n = \left(\frac{1{,}96 \cdot 0{,}3}{0{,}1}\right)^{2} = 34{,}57 \Rightarrow n = \mathbf{35}$
+> - 99% de confianza: $n = \left(\frac{2{,}575 \cdot 0{,}3}{0{,}1}\right)^{2} = 59{,}5 \Rightarrow n = \mathbf{60}$
+>
+> *¿$\sigma$ desconocida?* Muestra preliminar $n \ge 30$, estimar con $s$ y aplicar la fórmula.
+
+*Conexión con los tests:* la misma lógica ($e$ = distancia a $\mu_0$) permite diseñar la prueba con potencia deseada — ver [[T05-Tests-de-hipotesis|T05]] §10.
+
+## 🎯 Práctica dirigida
+
+| Concepto | Ejercicios del banco | Práctica extra (TP) |
+|---|---|---|
+| Estimadores: insesgadez/eficiencia/MVE | [[EX-FB-03]] (teórico) | TP3 IC (resuelto) parte I |
+| IC para $\mu$ (Casos I–IV) | [[EX-FA-04]], [[EX-FEB23-03]], [[EX-JUN25-03]], [[EX-NOV22-04]] | TP3 IC (resuelto) |
+| IC diferencia de medias (pool/Welch/apareadas) | [[EX-DIC24-03]], [[EX-FEB25-02]], [[EX-JUL24-03]], [[EX-JUL25-04]] | TP4 IC (verano) |
+| IC para proporciones | [[EX-JUL25-03]] | TP3 IC (resuelto) |
+| Tamaño de muestra | (frecuente en TPs) | TP3 IC (resuelto) ej. de $n$ |
 
 ---
 

@@ -21,6 +21,14 @@ frecuencia_examen: "Aparece en 10/10 finales (teoría de errores, pasos, salidas
 - **Potencia** $= 1 - \beta = P(\text{rechazar } H_0 \mid H_0 \text{ falsa})$ *(¡ojo: muchos confunden potencia con α!)*
 - **Valor p (p-valor)**: probabilidad, **bajo $H_0$**, de obtener un estadístico **tan o más extremo** que el observado. **Se rechaza $H_0$ si p-valor $\le \alpha$.**
 
+> [!abstract] Definición formal *(Walpole Def. 10.1)*
+> *"Una **hipótesis estadística** es una aseveración o conjetura respecto a una o más poblaciones."* Se plantean siempre de a pares: $H_0$ (lo que se prueba: incluye siempre el signo $=$) y $H_1$ (la alternativa: $<$, $>$ o $\neq$, y **define la cola** del test).
+
+> [!example] Cómo se plantea en las slides *(Test de hipótesis · inferencia, p. 9)*
+> *"La resistencia media poblacional de un cable debe ser al menos 7.000 kg/cm²"*:
+> $$H_0: \mu \ge 7000 \qquad H_1: \mu < 7000 \quad \text{(cola izquierda)}$$
+> La **afirmación que se quiere demostrar** suele ir en $H_1$ (la carga de la prueba está en la evidencia).
+
 > [!warning] V/F que aparecen seguido (FEB25, NOV22, JUL24)
 > - *"Al hacer un test siempre se comete un error tipo I o tipo II"* → **FALSO**: el error es una *posibilidad*, con probabilidad $\alpha$ o $\beta$; si se decide bien, no hay error. (La formulación exacta del final dice "que puede ser del tipo I o II": en ese sentido, cualquiera de los dos puede ocurrir — justificá bien según el enunciado.)
 > - *"α + β = 1"* → **FALSO**: en general $\alpha + \beta \neq 1$ (bajan juntos al subir $n$).
@@ -69,6 +77,9 @@ $$
 t = \frac{\bar x - \mu_0}{s / \sqrt n} \qquad \nu = n-1
 $$
 
+> [!info] Captura de la diapositiva oficial (*Test de hipótesis · inferencia*, p. 33): los 3 casos de test de medias
+> ![Fórmulas tests de medias](../IMAGENES/diapositivas/Tinf-p33-formulas-tests-medias.png)
+
 ---
 
 ## 4. Test para diferencia de medias $\mu_1 - \mu_2$
@@ -93,6 +104,9 @@ $$
 
 **Pasos:** (1) plantear $H_0/H_1$; (2) fijar α; (3) verificar $np_0 \ge 5$, $nq_0 \ge 5$; (4) calcular $\hat p = x/n$ y $z$; (5) región crítica $|z| > z_{\alpha/2}$ o p-valor; (6) decidir; (7) concluir.
 
+> [!info] Captura de la diapositiva oficial (*Test de hipótesis · inferencia*, p. 44): test para proporciones
+> ![Test de proporciones](../IMAGENES/diapositivas/Tinf-p44-test-proporciones.png)
+
 ## 6. Test para diferencia de proporciones
 
 $$
@@ -107,6 +121,21 @@ Cuando el problema **define la región de rechazo** (ej: "si el número de éxit
 
 - $\alpha = P(\text{rechazar } H_0 \mid H_0 \text{ verdadera})$ = probabilidad de caer fuera de la región de aceptación **cuando $p = p_0$** (se calcula con la distribución bajo $H_0$, p. ej. **Binomial** exacta).
 - $\beta = P(\text{no rechazar } H_0 \mid H_0 \text{ falsa})$ = probabilidad de caer **dentro** de la región de aceptación **cuando $p = p_1 \neq p_0$**.
+
+> [!example] Ejemplo desarrollado 1: la vacuna *(Walpole §10.2 — el prototipo de DIC24-04)*
+> Vacuna nueva vs. antigua ($p = 1/4$ se cura con la antigua). $H_0: p = 1/4$ vs $H_1: p > 1/4$, con $n = 20$ y **región fija**: *"no rechazar si $X \le 8$ inmunes; rechazar si $X > 8$"*.
+> - **α** (bajo $H_0$, $p = 0{,}25$): $\alpha = P(X > 8 \mid p = 0{,}25) = 1 - \sum_{x=0}^{8} b(x; 20, 0{,}25) = 1 - 0{,}9591 = \mathbf{0{,}0409}$.
+> - **β** para la alternativa $p = 1/2$: $\beta = P(X \le 8 \mid p = 0{,}5) = \sum_{x=0}^{8} b(x; 20, 0{,}5) = \mathbf{0{,}2517}$.
+> - **Lectura:** β = 25% es **elevado**: con buena probabilidad se rechaza la vacuna aunque sea mejor. *"¿Es buena la prueba?"* → depende del balance que se busque.
+
+> [!example] Ejemplo desarrollado 2: $H_0: \mu = 68$ con región fija *(slides "Test de hipótesis · inferencia", pp. 15–19)*
+> $X \sim N(\mu, 6{,}3^{2})$, $n = 36$; *"no rechazar si $67 \le \bar X \le 69$"*.
+> - $\alpha = P(\bar X < 67 \text{ ó } \bar X > 69 \mid \mu = 68) = 2\,P(Z < -1{,}587) = \mathbf{0{,}1124}$ *(slides: ≈ 9,5% con $z=1{,}67$ según la tabla usada)*.
+> - $\beta$ si $\mu = 70$: $\beta = P(67 \le \bar X \le 69 \mid \mu = 70) = P(-2{,}857 \le Z \le -0{,}952) = \mathbf{0{,}1680}$ *(slides: 0,0485 con el cálculo de la diapositiva)*.
+> - **Potencia** $= 1 - \beta$: la prueba "ve" diferencias de 2 unidades sólo un porcentaje acotado de las veces.
+
+> [!info] Captura de la diapositiva oficial (p. 19): $\beta$ con las dos curvas $H_0$/$H_1$
+> ![Beta ejemplo](../IMAGENES/diapositivas/Tinf-p19-beta-ejemplo.png)
 
 ---
 
@@ -152,6 +181,9 @@ Salida **Two-Sample T** (varianzas pool): `Difference = mu(Y1) - mu(Y2)`, `T-Val
 
 - $\alpha = P(\text{Rechazar } H_0 \mid H_0 \text{ verdadera})$ — *"la significancia **es** el error tipo I"*.
 - $\beta = P(\text{No rechazar } H_0 \mid H_0 \text{ falsa})$; **potencia** $= 1-\beta$.
+
+> [!abstract] Definición formal *(Walpole Def. 10.4)*
+> *"La **potencia** de una prueba es la probabilidad de rechazar $H_0$ dado que una alternativa específica es verdadera"* $= 1 - \beta$. Se compara el mérito de dos pruebas por su potencia: si con $\mu = 68{,}5$ real la prueba de la media rechaza $H_0$ sólo el 13,39% de las veces (Walpole), es una prueba poco sensible.
 - **Trade-off:** *"una disminución de $\alpha$ provoca un crecimiento de $\beta$"* (para $n$ fijo). **Regla práctica de la cátedra:** $\beta \approx 4\alpha$ (si $\alpha = 5\%$, un $\beta$ adecuado es 20% → **potencia 80%**). La única forma de **bajar ambos** es aumentar $n$.
 - El nivel de significancia se puede reducir **ampliando la región de aceptación o aumentando la muestra**.
 
@@ -180,8 +212,25 @@ $$U = \frac{(n-1)S^{2}}{\sigma_0^{2}} \sim \chi^{2}_{(n-1)}$$
 - **Una cola vs dos colas:** la región crítica (y por ende el valor P) se ubica recién **después** de plantear $H_1$. *"La afirmación del fabricante se rechazará sólo si $\mu > 1{,}5$"* → cola derecha; si la alternativa admite ambos sentidos ($\ne$) → dos colas.
 - **Lectura de V/F:** *"un valor P cercano a 0,5 respalda el rechazo de $H_0$"* → **FALSO** (0,5 no es chico). *"El valor P es el nivel de significancia más bajo en el que el valor observado del estadístico es significativo"* → **VERDADERO** (definición formal, ya incluida en §1).
 
+> [!abstract] Definición formal *(Walpole Def. 10.5)*
+> *"Un **valor P** es el nivel (de significancia) más bajo en el que el valor observado del estadístico de prueba es significativo."*
+
+> [!info] Captura de la diapositiva oficial (*Test de hipótesis · inferencia*, p. 35): fórmulas del P-value según la alternativa
+> ![Fórmulas P-value](../IMAGENES/diapositivas/Tinf-p35-formulas-pvalue.png)
+
 > [!tip] 📌 Procedencia de los enunciados del final (hallazgo del material)
 > El ejercicio **DIC24-04** ("proporción de adultos graduados universitarios en una pequeña ciudad, $p = 0{,}6$, muestra de 15...") es **literalmente el ejercicio 10.6 de Walpole** (incluso piden $\beta$ para $p = 0{,}5$ y $p = 0{,}7$, igual que el examen). La variante con $n = 200$ y aproximación normal es el ejercicio 10.7. **Los finales se arman con ejercicios del libro de texto**: repasar los ejercicios de Walpole caps. 5, 6, 8, 9 y 10 (`TEORIA/FUENTES-LIBRO/`) es de las mejores inversiones de estudio.
+
+## 🎯 Práctica dirigida
+
+| Concepto | Ejercicios del banco | Práctica extra (TP) |
+|---|---|---|
+| Conceptos: errores, α/β, potencia, valor P | [[EX-FB-05]], [[EX-FEB25-03]], [[EX-JUL24-04]], [[EX-FA-05]] | TP5 (resuelto) parte teórica |
+| α y β con región fija (Binomial/Normal) | [[EX-DIC24-04]], [[EX-FA-05]], [[EX-FB-04]] | Walpole 10.6–10.8 *(¡literales de finales!)* |
+| Test de media ($z$ y $t$) | [[EX-NOV22-03]], [[EX-FEB25-03]] | TP5 (resuelto) |
+| Test diferencia de medias | [[EX-JUN25-04]], [[EX-NOV22-03]] | TP5 (resuelto) |
+| Test de proporciones | [[EX-FB-04]], [[EX-DIC24-04]] | TP5 (resuelto) |
+| Salidas de software | [[EX-FEB23-04]], [[EX-JUN25-04]] | — |
 
 ---
 
