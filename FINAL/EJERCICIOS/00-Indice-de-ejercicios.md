@@ -69,6 +69,8 @@ tags: [pye2, ejercicios, indice, frecuencia]
 
 ## 🎯 Orden de práctica sugerido (por retorno)
 
+> [!tip] La ruta completa (críticos + complementarios) está en [[03-Ruta-de-estudio|Ruta definitiva de estudio]]. Resumen de los críticos:
+
 1. **Bondad de ajuste**: [[EX-JUL24-05]] → [[EX-DIC24-05]] → [[EX-FEB25-04]] → [[EX-NOV23-05]] → [[EX-JUL25-05]]
 2. **IC diferencia de medias**: [[EX-FEB23-03]] → [[EX-JUN25-03]] → [[EX-JUN25-04]]
 3. **Condiciones/teoría**: [[EX-DIC24-01]] → [[EX-FEB23-01]] → [[EX-NOV22-01]]

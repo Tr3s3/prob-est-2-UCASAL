@@ -9,6 +9,7 @@
 
 | Sección | Para qué | Empezá por... |
 |---|---|---|
+| 🗺️ [[03-Ruta-de-estudio\|Ruta definitiva de estudio]] | Plan día por día con los 20 ejercicios **críticos** y los 31 **complementarios** | **Empezá por acá** |
 | 📈 [[01-Mapa-del-examen\|Mapa del examen]] | Qué se repite en los 10 finales, puntajes y estructura típica | Leerlo primero |
 | 🚨 [[02-Prioridades-y-errores-comunes\|Prioridades y errores comunes]] | Qué estudiar primero y qué errores te bajan la nota | Antes de repasar |
 | ⚡ [[RESUMEN-EXPRESS\|Resumen express]] | Chuleta de fórmulas LaTeX | El día anterior |
@@ -45,6 +46,9 @@ FINAL/
 - **Fuentes**: cada ejercicio referencia la foto original en `EJERCICIOS/FUENTES-EXAMENES/`.
 
 ## 🚀 Plan de repaso sugerido (1 semana)
+
+> [!tip] Versión completa con ejercicios críticos y complementarios
+> El plan detallado día por día está en [[03-Ruta-de-estudio|Ruta definitiva de estudio]]. Resumen:
 
 1. **Día 1–2**: [[01-Mapa-del-examen|Mapa del examen]] + [[T01-Distribuciones-discretas|T01]] + [[T02-Distribucion-Normal-y-Uniforme|T02]] (teoría de distribuciones).
 2. **Día 3**: [[T03-Muestreo-y-distribuciones-muestrales|T03]] + [[T04-Estimacion-puntual-y-por-intervalos|T04]] (distribuciones muestrales e IC).
